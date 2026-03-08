@@ -210,7 +210,7 @@ void SerialConsole::handleConfigCmd() {
 
     // --- Pack topology ---
     if (cmdString == "NUMCELLS") {
-        if (newValue >= 1 && newValue <= 6) {
+        if (newValue >= 1 && newValue <= 12) {
             settings.numCells = (uint8_t)newValue;
             needEEPROMWrite = true;
             Logger::console("Cells per module: %d  (display + web will show %d cells)", newValue, newValue);
@@ -240,7 +240,7 @@ void SerialConsole::handleConfigCmd() {
         } else Logger::console("Invalid (10.0 to SOCHI)");
     }
     else if (cmdString == "SOCHI") {
-        if (newFloat > settings.socLo && newFloat <= 30.0f) {
+        if (newFloat > settings.socLo && newFloat <= 55.0f) {
             settings.socHi = newFloat;
             needEEPROMWrite = true;
             Logger::console("SoC 100%% calibration: {:.2f}V/module", newFloat);
