@@ -400,22 +400,15 @@ function renderSettingsForm(){
   if(inGroup) html+='</div></div>';
 
   // Per-module cell count section - only show modules that exist (have been found)
-  // v6 CMU / inhibit fields
-  const ct=document.getElementById('cmuType');
-  if(ct) ct.value=String(s.cmuType||0);
-  const ci=document.getElementById('canInhibitEnabled');
-  if(ci) ci.value=String(s.canInhibitEnabled?1:0);
-  const chgId=document.getElementById('chargerHeartbeatID');
-  if(chgId) chgId.value='0x'+(s.chargerHeartbeatID||0x305).toString(16).toUpperCase();
   const mc=s.moduleCells||[];
   const globalCells=s.numCells||6;
   // Collect which module slots are nonzero-override OR are found modules
   // We show all slots 1..maxModules that have an override set, plus allow setting any 1..20
   html+=`<div class="sf-group" style="grid-column:span 2">
   <h3>CMU Type &amp; Balance Inhibit (v6)</h3>
-  <div class=\"row\"><label>CMU Type (reboot)</label><select id=\"cmuType\"><option value=\"0\">Tesla UART</option><option value=\"1\">BMW i3 CAN</option></select></div>
-  <div class=\"row\"><label>Balance Inhibit</label><select id=\"canInhibitEnabled\"><option value=\"0\">GPIO only</option><option value=\"1\">GPIO+CAN charger</option></select></div>
-  <div class=\"row\"><label>Charger HB ID</label><input type=\"text\" id=\"chargerHeartbeatID\" style=\"width:80px\" placeholder=\"0x305\"></div>
+  <div class=\"row\"><label>CMU Type (reboot)</label><select id=\"cmuType\"><option value=\"0\" ${(s.cmuType||0)===0?'selected':''}>Tesla UART</option><option value=\"1\" ${(s.cmuType||0)===1?'selected':''}>BMW i3 CAN</option></select></div>
+  <div class=\"row\"><label>Balance Inhibit</label><select id=\"canInhibitEnabled\"><option value=\"0\" ${!s.canInhibitEnabled?'selected':''}>GPIO only</option><option value=\"1\" ${s.canInhibitEnabled?'selected':''}>GPIO+CAN charger</option></select></div>
+  <div class=\"row\"><label>Charger HB ID</label><input type=\"text\" id=\"chargerHeartbeatID\" style=\"width:80px\" placeholder=\"0x305\" value=\"0x${(s.chargerHeartbeatID||0x305).toString(16).toUpperCase()}\"></div>
   <div class=\"row\"><label>Charger active</label><span id=\"chargerStatus\" style=\"font-weight:bold\">--</span></div>
     <h4>Per-Module Cell Count Override</h4>
     <p style="font-size:.72rem;color:var(--sub);margin-bottom:.7rem">
