@@ -64,31 +64,31 @@ void SerialConsole::printMenu() {
                     settings.numSeries);
     Logger::console("  NUMPARALLEL=N    Modules in parallel [%d]",
                     settings.numParallel);
-    Logger::console("  SOCLO=N.NN       V/module at 0%% SoC [%f]",
+    Logger::console("  SOCLO=N.NN       V/module at 0%% SoC [%.2f]",
                     settings.socLo);
-    Logger::console("  SOCHI=N.NN       V/module at 100%% SoC [%f]\n",
+    Logger::console("  SOCHI=N.NN       V/module at 100%% SoC [%.2f]\n",
                     settings.socHi);
 
     Logger::console("--- Cell Thresholds ---");
-    Logger::console("  VOLTLIMHI=N.NN   OV limit per cell [%fV]",
+    Logger::console("  VOLTLIMHI=N.NN   OV limit per cell [%.2fV]",
                     settings.OverVSetpoint);
-    Logger::console("  VOLTLIMLO=N.NN   UV limit per cell [%fV]",
+    Logger::console("  VOLTLIMLO=N.NN   UV limit per cell [%.2fV]",
                     settings.UnderVSetpoint);
-    Logger::console("  IGNORECELL=N.NN  Ignore cells below this V [%fV]",
+    Logger::console("  IGNORECELL=N.NN  Ignore cells below this V [%.2fV]",
                     settings.IgnoreVolt);
-    Logger::console("  TEMPLIMHI=N.NN   Over-temp limit [%fC]",
+    Logger::console("  TEMPLIMHI=N.NN   Over-temp limit [%.1fC]",
                     settings.OverTSetpoint);
-    Logger::console("  TEMPLIMLO=N.NN   Under-temp limit [%fC]",
+    Logger::console("  TEMPLIMLO=N.NN   Under-temp limit [%.1fC]",
                     settings.UnderTSetpoint);
-    Logger::console("  IGNORETEMP=N.NN  Ignore temps below this C [%fC]\n",
+    Logger::console("  IGNORETEMP=N.NN  Ignore temps below this C [%.1fC]\n",
                     settings.IgnoreTempThresh);
 
     Logger::console("--- Balancing ---");
     Logger::console("  AUTOBAL=0/1      Auto-balance [%s]",
                     settings.balancingEnabled ? "ON" : "OFF");
-    Logger::console("  BALVOLT=N.NN     Balance target V [%fV]",
+    Logger::console("  BALVOLT=N.NN     Balance target V [%.2fV]",
                     settings.balanceVoltage);
-    Logger::console("  BALHYST=N.NN     Balance hysteresis [%fV]",
+    Logger::console("  BALHYST=N.NN     Balance hysteresis [%.3fV]",
                     settings.balanceHyst);
     Logger::console("  DRIVEPIN=0/1     Manual drive inhibit [%s]\n",
                     bms.getBalanceInhibit() ? "INHIBITED" : "off");
@@ -236,29 +236,29 @@ void SerialConsole::handleConfigCmd() {
         if (newFloat >= 10.0f && newFloat < settings.socHi) {
             settings.socLo = newFloat;
             needEEPROMWrite = true;
-            Logger::console("SoC 0%% calibration: {:.2f}V/module", newFloat);
+            Logger::console("SoC 0%% calibration: %.2fV/module", newFloat);
         } else Logger::console("Invalid (10.0 to SOCHI)");
     }
     else if (cmdString == "SOCHI") {
         if (newFloat > settings.socLo && newFloat <= 55.0f) {
             settings.socHi = newFloat;
             needEEPROMWrite = true;
-            Logger::console("SoC 100%% calibration: {:.2f}V/module", newFloat);
-        } else Logger::console("Invalid (SOCLO to 55.0)");
+            Logger::console("SoC 100%% calibration: %.2fV/module", newFloat);
+        } else Logger::console("Invalid (SOCLO to 30.0)");
     }
     // --- Cell thresholds ---
     else if (cmdString == "VOLTLIMHI") {
         if (newFloat >= 0.0f && newFloat <= 6.0f) {
             settings.OverVSetpoint = newFloat;
             needEEPROMWrite = true;
-            Logger::console("OV limit: %fV", newFloat);
+            Logger::console("OV limit: %.2fV", newFloat);
         } else Logger::console("Invalid (0.0-6.0)");
     }
     else if (cmdString == "VOLTLIMLO") {
         if (newFloat >= 0.0f && newFloat <= 6.0f) {
             settings.UnderVSetpoint = newFloat;
             needEEPROMWrite = true;
-            Logger::console("UV limit: %fV", newFloat);
+            Logger::console("UV limit: %.2fV", newFloat);
         } else Logger::console("Invalid (0.0-6.0)");
     }
     else if (cmdString == "IGNORECELL") {
@@ -266,28 +266,28 @@ void SerialConsole::handleConfigCmd() {
             settings.IgnoreVolt = newFloat;
             bms.setSensors(settings.IgnoreTemp, settings.IgnoreVolt);
             needEEPROMWrite = true;
-            Logger::console("Ignore cells below: %fV", newFloat);
+            Logger::console("Ignore cells below: %.2fV", newFloat);
         } else Logger::console("Invalid (0.0-3.0)");
     }
     else if (cmdString == "TEMPLIMHI") {
         if (newFloat >= 0.0f && newFloat <= 100.0f) {
             settings.OverTSetpoint = newFloat;
             needEEPROMWrite = true;
-            Logger::console("OT limit: %fC", newFloat);
+            Logger::console("OT limit: %.1fC", newFloat);
         } else Logger::console("Invalid (0.0-100.0)");
     }
     else if (cmdString == "TEMPLIMLO") {
         if (newFloat >= -60.0f && newFloat <= 50.0f) {
             settings.UnderTSetpoint = newFloat;
             needEEPROMWrite = true;
-            Logger::console("UT limit: %fC", newFloat);
+            Logger::console("UT limit: %.1fC", newFloat);
         } else Logger::console("Invalid (-60.0 to 50.0)");
     }
     else if (cmdString == "IGNORETEMP") {
         if (newFloat >= -100.0f && newFloat <= 0.0f) {
             settings.IgnoreTempThresh = newFloat;
             needEEPROMWrite = true;
-            Logger::console("Ignore temps below: %fC", newFloat);
+            Logger::console("Ignore temps below: %.1fC", newFloat);
         } else Logger::console("Invalid (-100.0 to 0.0)");
     }
     // --- Balancing ---
@@ -302,14 +302,14 @@ void SerialConsole::handleConfigCmd() {
         if (newFloat >= 0.0f && newFloat <= 6.0f) {
             settings.balanceVoltage = newFloat;
             needEEPROMWrite = true;
-            Logger::console("Balance target: %fV", newFloat);
+            Logger::console("Balance target: %.2fV", newFloat);
         } else Logger::console("Invalid (0.0-6.0)");
     }
     else if (cmdString == "BALHYST") {
         if (newFloat >= 0.0f && newFloat <= 1.0f) {
             settings.balanceHyst = newFloat;
             needEEPROMWrite = true;
-            Logger::console("Balance hysteresis: %fV", newFloat);
+            Logger::console("Balance hysteresis: %.3fV", newFloat);
         } else Logger::console("Invalid (0.0-1.0)");
     }
     else if (cmdString == "DRIVEPIN") {
